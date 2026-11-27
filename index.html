@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부원냉삼집 창업 DB 관리</title>
+<meta name="description" content="부원냉삼집 본사 전용">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부원냉삼집">
+<meta property="og:title" content="부원냉삼집 창업 DB 관리">
+<meta property="og:description" content="부원냉삼집 본사 전용">
+<meta property="og:image" content="https://buwondb.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://buwondb.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1a0f0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="창업 DB">
+<style>
+html,body{margin:0;height:100%;background:#1a0f0b}
+#ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#d9c4a6;font:500 12px/1 sans-serif;letter-spacing:.35em}
+#ld i{width:28px;height:28px;border:2px solid rgba(255,90,70,.25);border-top-color:#ff4a3a;border-radius:50%;animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#ld b{display:none;letter-spacing:0;font-size:14px;font-weight:600;color:#fbeee4}
+</style>
+</head>
+<body>
+<div id="ld"><i></i>BUWON · DB<b id="er"></b></div>
+<script>
+// 화면은 구글 Apps Script에서 받아오고 데이터도 거기서 주고받아요
+var API = 'https://script.google.com/macros/s/AKfycbydBPwhdvT-2IdFV7RwJ1m2N_0N1iYcTqOox0h8YNTokX_L2MJ371SLdwHKIlr5TuMkYA/exec';
+(function () {
+  var c = null;
+  try { c = JSON.parse(localStorage.getItem('appCache') || 'null'); } catch (e) {}
+  function show(h) {
+    var inj = '<script>window.API_URL=' + JSON.stringify(API) + '<\/script><title>부원냉삼집 창업 DB 관리</title>'
+      + '<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">'
+      + '<meta name="theme-color" content="#1a0f0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="창업 DB">';
+    document.open();
+    document.write(h.replace('<head>', '<head>' + inj));
+    document.close();
+  }
+  function fail() {
+    var b = document.getElementById('er');
+    b.textContent = '연결이 안 돼요 · 새로고침해 주세요';
+    b.style.display = 'block';
+    document.querySelector('#ld i').style.display = 'none';
+  }
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: 'getApp', args: [c ? c.v : ''] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      var d = j.data;
+      if (d.html) { try { localStorage.setItem('appCache', JSON.stringify(d)); } catch (e) {} show(d.html); }
+      else if (c && c.html) show(c.html);
+      else throw new Error('empty');
+    })
+    .catch(function () { if (c && c.html) show(c.html); else fail(); });
+})();
+</script>
+</body>
+</html>
